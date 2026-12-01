@@ -9,6 +9,9 @@ wheels/
 
 # Virtual environments
 .venv
+.env
 
 #.ruff_cache/
 #.coverage
+
+recipes.db
