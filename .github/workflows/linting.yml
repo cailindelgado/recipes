@@ -1,8 +1,9 @@
-name: GitHub Actions Demo
-run-name: ${{ github.actor }} is testing out GitHub Actions 🚀
+name: BasedPyright Linting
+
 on: [push]
+
 jobs:
-  Explore-GitHub-Actions:
+  Ruff-Linter:
     runs-on: ubuntu-latest
     steps:
       - run: echo "🎉 The job was automatically triggered by a ${{ github.event_name }} event."

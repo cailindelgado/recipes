@@ -1,5 +1,5 @@
 from sqlalchemy import Column, Float, Integer, String
-from sqlalchemy.orm import relationship
+from sqlalchemy.orm import Mapped, mapped_column, relationship
 from sqlalchemy.orm.properties import ForeignKey
 
 from recipes.database import Base
@@ -8,8 +8,8 @@ from recipes.database import Base
 class Names(Base):
     __tablename__ = "names"
 
-    id = Column(Integer, primary_key=True, index=True)
-    name = Column(String, nullable=False)
+    id: Mapped[int] = mapped_column(Integer, primary_key=True, index=True)
+    name: Mapped[str] = mapped_column(String, nullable=False)
 
 
     def to_dict(self):
@@ -19,11 +19,11 @@ class Names(Base):
 class Ingredients(Base):
     __tablename__ = "ingredients"
 
-    id = Column(Integer, primary_key=True, index=True)
-    recipe_id = Column(Integer, ForeignKey("names.id"), index=True)
+    id: Mapped[int] = mapped_column(Integer, primary_key=True, index=True)
+    recipe_id: Mapped[int] = mapped_column(Integer, ForeignKey("names.id"), index=True)
 
-    ingredient = Column(String, nullable=True)
-    amount = Column(Float, nullable=True)
+    ingredient: Mapped[str] = mapped_column(String, nullable=True)
+    amount: Mapped[float] = mapped_column(Float, nullable=True)
 
     recipe = relationship("Names", backref="ingredients")
 
@@ -39,10 +39,10 @@ class Ingredients(Base):
 class Steps(Base):
     __tablename__ = "steps"
 
-    id = Column(Integer, primary_key=True, index=True)
-    recipe_id = Column(Integer, ForeignKey("names.id"), index=True)
+    id: Mapped[int] = mapped_column(Integer, primary_key=True, index=True)
+    recipe_id: Mapped[int] = mapped_column(Integer, ForeignKey("names.id"), index=True)
 
-    steps = Column(String)
+    steps: Mapped[str] = mapped_column(String)
 
     recipe = relationship("Names", backref="steps")
 
