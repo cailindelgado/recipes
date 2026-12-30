@@ -7,7 +7,7 @@ from recipes.recipes import router
 
 
 @asynccontextmanager
-async def lifespan(app: FastAPI):
+async def lifespan(_app: FastAPI):
     Base.metadata.create_all(bind=engine)
     yield
     engine.dispose()

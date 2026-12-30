@@ -13,7 +13,7 @@ WORKDIR /app
 
 # Copy over and install requirements for project
 COPY uv.lock pyproject.toml ./
-RUN uv sync --locked --no-install-project
+RUN uv sync --locked --no-dev --no-install-project
 
 COPY main.py ./
 COPY recipes/ recipes/
