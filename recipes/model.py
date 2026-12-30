@@ -29,7 +29,7 @@ class Ingredients(Base):
     ingredient: Mapped[str] = mapped_column(String, nullable=True)
     amount: Mapped[float] = mapped_column(Float, nullable=True)
 
-    recipe: Mapped[Names] = relationship(back_populates="ingredients")
+    recipe: Mapped["Names"] = relationship(back_populates="ingredients")
 
     def to_dict(self) -> dict[str, int | str | float]:
         return {
